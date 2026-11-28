@@ -91,3 +91,27 @@ li {
 .delete-btn:hover {
   background-color: #c9302c;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-menu {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.nav-menu a:hover {
+  background-color: #4CAF50;
+}

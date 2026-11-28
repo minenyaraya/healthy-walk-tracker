@@ -3,10 +3,18 @@ import './style.css'
 document.querySelector('#app').innerHTML = `
 <header>
   <h1>Healthy Walk Tracker</h1>
+  <nav class="nav-menu">
+    <a href="#weather-section">Weather</a>
+    <a href="#ai-coach">AI Coach</a>
+    <a href="#log-section">Add Walk</a>
+    <a href="#stats-section">Statistics</a>
+    <a href="#history-section">History</a>
+    <a href="#ideas-section">Ideas</a>
+  </nav>
 </header>
 
 <main>
-  <section>
+  <section id="weather-section">
     <h2>Today's Weather</h2>
     <p id="weather">Loading weather...</p>
   </section>
@@ -17,7 +25,7 @@ document.querySelector('#app').innerHTML = `
     <p id="aiGoal"><strong>Suggested Goal:</strong> Calculating...</p>
   </section>
 
-  <section>
+  <section id="log-section">
     <h2>Add New Walk</h2>
 
     <input
@@ -30,7 +38,7 @@ document.querySelector('#app').innerHTML = `
     <button id="addWalkBtn">Add Walk</button>
   </section>
 
-  <section>
+  <section id="stats-section">
     <h2>Statistics</h2>
 
     <p>Total Walks:
@@ -40,15 +48,23 @@ document.querySelector('#app').innerHTML = `
     <p>Total Distance:
       <span id="totalDistance">0</span> miles
     </p>
+
+    <p>Weekly Summary (Last 7 Days):
+      <span id="weeklyDistance">0</span> miles
+    </p>
+
+    <p>Monthly Summary (Last 30 Days):
+      <span id="monthlyDistance">0</span> miles
+    </p>
   </section>
 
-  <section>
+  <section id="history-section">
     <h2>Walk History</h2>
 
     <ul id="walkList"></ul>
   </section>
 
-  <section>
+  <section id="ideas-section">
     <h2>Family Walk Ideas</h2>
     <ul id="tipsList"></ul>
   </section>
@@ -59,6 +75,8 @@ const addWalkBtn = document.querySelector('#addWalkBtn')
 const walkList = document.querySelector('#walkList')
 const totalWalks = document.querySelector('#totalWalks')
 const totalDistance = document.querySelector('#totalDistance')
+const weeklyDistance = document.querySelector('#weeklyDistance')
+const monthlyDistance = document.querySelector('#monthlyDistance')
 
 let walks =
   JSON.parse(localStorage.getItem('walks')) || []
@@ -99,6 +117,10 @@ function renderWalks() {
   walkList.innerHTML = ''
 
   let distanceSum = 0
+  let weeklySum = 0
+  let monthlySum = 0
+  const now = Date.now()
+  const oneDayMs = 24 * 60 * 60 * 1000
 
   walks.forEach((walk, index) => {
     const li = document.createElement('li')
@@ -111,7 +133,18 @@ function renderWalks() {
 
     walkList.appendChild(li)
 
-    distanceSum += Number(walk.distance)
+    const dist = Number(walk.distance)
+    distanceSum += dist
+
+    const walkTime = walk.timestamp || (walk.date ? new Date(walk.date).getTime() : now)
+    const daysAgo = (now - walkTime) / oneDayMs
+
+    if (daysAgo <= 7) {
+      weeklySum += dist
+    }
+    if (daysAgo <= 30) {
+      monthlySum += dist
+    }
   })
 
   document.querySelectorAll('.delete-btn').forEach((btn) => {
@@ -125,6 +158,8 @@ function renderWalks() {
 
   totalWalks.textContent = walks.length
   totalDistance.textContent = distanceSum.toFixed(1)
+  weeklyDistance.textContent = weeklySum.toFixed(1)
+  monthlyDistance.textContent = monthlySum.toFixed(1)
   updateAICoach()
 }
 
@@ -136,7 +171,8 @@ addWalkBtn.addEventListener('click', () => {
 
   walks.push({
     distance,
-    date: new Date().toLocaleDateString()
+    date: new Date().toLocaleDateString(),
+    timestamp: Date.now()
   })
 
   localStorage.setItem(
