@@ -2,6 +2,7 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background-color: rgb(231, 232, 206);
+  font-size: 20px;
 }
 
 header {
@@ -11,37 +12,43 @@ header {
   text-align: center;
 }
 
+h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
 main {
-  padding: 20px;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 0 20px;
 }
 
 section {
-  border: 1px solid #ddd;
-  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid #c5c7b2;
+  padding: 20px;
   margin-bottom: 20px;
   border-radius: 8px;
 }
 
-h2 {
-  color: #0e5086;
-}
-body {
-  font-size: 30px;
-}
-h1 {
-  font-size: 58px;
+#ai-coach {
+  border-left: 6px solid #2196F3;
 }
 
 h2 {
-  font-size: 40px;
+  color: #0e5086;
+  font-size: 28px;
+  margin-top: 0;
 }
+
 input,
 button {
   font-size: 18px;
   padding: 10px;
 }
+
 input {
-  width: 200px;
+  width: 220px;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
@@ -56,4 +63,31 @@ button {
 
 button:hover {
   background-color: #45a049;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#tipsList li {
+  display: block;
+}
+
+.delete-btn {
+  background-color: #d9534f;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+.delete-btn:hover {
+  background-color: #c9302c;
 }

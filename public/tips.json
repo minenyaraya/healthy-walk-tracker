@@ -1,0 +1,22 @@
+{
+  "ideas": [
+    {
+      "id": 1,
+      "title": "Morning Family Stroll",
+      "distance": "1.0 mile",
+      "tip": "Great for starting the day together at a comfortable pace."
+    },
+    {
+      "id": 2,
+      "title": "Evening Neighborhood Loop",
+      "distance": "1.5 miles",
+      "tip": "Ideal after dinner to unwind and boost daily step counts."
+    },
+    {
+      "id": 3,
+      "title": "Weekend Park Trail",
+      "distance": "2.5 miles",
+      "tip": "Bring water and enjoy nature as a weekend family challenge."
+    }
+  ]
+}
