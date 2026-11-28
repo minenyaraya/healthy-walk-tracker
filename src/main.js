@@ -1,4 +1,4 @@
-import './style.css'
+import '/healthy-walk-tracker/src/style.css'
 
 document.querySelector('#app').innerHTML = `
 <header>
