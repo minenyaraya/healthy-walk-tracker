@@ -18,5 +18,18 @@
       "distance": "2.5 miles",
       "tip": "Bring water and enjoy nature as a weekend family challenge."
     }
+    ,
+    {
+      "id": 4,
+      "title": "Indoor Family Dancing",
+      "distance": "Winter Activity",
+      "tip": "Stay active during cold weather by dancing together indoors for 20 to 30 minutes."
+    },
+    {
+      "id": 5,
+      "title": "Tai Chi for Wellness",
+      "distance": "Winter Activity",
+      "tip": "Practice Tai Chi indoors to improve balance, flexibility, and overall well-being during winter months."
+}
   ]
 }

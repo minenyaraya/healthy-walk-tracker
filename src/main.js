@@ -4,12 +4,9 @@ document.querySelector('#app').innerHTML = `
 <header>
   <h1>Healthy Walk Tracker</h1>
   <nav class="nav-menu">
-    <a href="#weather-section">Weather</a>
-    <a href="#ai-coach">AI Coach</a>
-    <a href="#log-section">Add Walk</a>
-    <a href="#stats-section">Statistics</a>
-    <a href="#history-section">History</a>
-    <a href="#ideas-section">Ideas</a>
+    <a href="#" id="homeLink">Home</a>
+    <a href="#" id="walkLink">Walk Log</a>
+    <a href="#" id="statsLink">Statistics</a>
   </nav>
 </header>
 
@@ -17,29 +14,52 @@ document.querySelector('#app').innerHTML = `
   <section id="weather-section">
     <h2>Today's Weather</h2>
     <p id="weather">Loading weather...</p>
+    <p id="weatherIcon" style="font-size:80px;">☀️</p>
   </section>
 
-  <section id="ai-coach">
-    <h2>AI Smart Walk Coach</h2>
-    <p id="aiSummary">Analyzing your walks and weather...</p>
-    <p id="aiGoal"><strong>Suggested Goal:</strong> Calculating...</p>
-  </section>
+  <div id="homeSection" style="display:flex; gap:20px; align-items:flex-start;">
+    <section id="ai-coach">
+      <h2>AI Smart Walk Coach</h2>
+      <p id="aiSummary">Analyzing your walks and weather...</p>
+      <p id="aiGoal"><strong>Suggested Goal:</strong> Calculating...</p>
+    </section>
 
+    <img
+      src="/healthy-walk-tracker/park.jpg"
+      alt="Park Hafer"
+      style="width:450px; border-radius:10px;">
+  </div>
   <section id="log-section">
-    <h2>Add New Walk</h2>
 
-    <input
-      id="distance"
-      type="number"
-      step="0.1"
-      placeholder="Distance (miles)"
-    >
+    <div style="display:flex; gap:20px; align-items:flex-start;">
 
-    <button id="addWalkBtn">Add Walk</button>
-  </section>
+      <div>
+        <h2>Add New Walk</h2>
 
-  <section id="stats-section">
+        <input
+          id="distance"
+          type="number"
+          step="0.1"
+          placeholder="Distance (miles)"
+        >
+
+        <button id="addWalkBtn">Add Walk</button>
+      </div>
+
+      <img
+        src="/healthy-walk-tracker/edmondgirlspage.jpg"
+        alt="Walking"
+        style="width:450px; border-radius:12px;">
+  </div>
+
+</section>
+<section id="stats-section">
     <h2>Statistics</h2>
+
+    <img
+      src="/healthy-walk-tracker/trophy.png"
+      alt="Trophy"
+      style="width:180px; float:right; margin-left:20px;">
 
     <p>Total Walks:
       <span id="totalWalks">0</span>
@@ -77,6 +97,66 @@ const totalWalks = document.querySelector('#totalWalks')
 const totalDistance = document.querySelector('#totalDistance')
 const weeklyDistance = document.querySelector('#weeklyDistance')
 const monthlyDistance = document.querySelector('#monthlyDistance')
+
+const homeLink = document.querySelector('#homeLink')
+const walkLink = document.querySelector('#walkLink')
+const statsLink = document.querySelector('#statsLink')
+
+const weatherSection = document.querySelector('#weather-section')
+const aiCoachSection = document.querySelector('#ai-coach')
+const logSection = document.querySelector('#log-section')
+const historySection = document.querySelector('#history-section')
+const statsSection = document.querySelector('#stats-section')
+const ideasSection = document.querySelector('#ideas-section')
+const homeSection = document.querySelector('#homeSection')
+
+function showHome() {
+  weatherSection.style.display = 'block'
+  homeSection.style.display = 'flex'
+
+  logSection.style.display = 'none'
+  historySection.style.display = 'none'
+
+  statsSection.style.display = 'none'
+  ideasSection.style.display = 'none'
+}
+function showWalkLog() {
+  weatherSection.style.display = 'none'
+  homeSection.style.display = 'none'
+
+  logSection.style.display = 'block'
+  historySection.style.display = 'block'
+
+  statsSection.style.display = 'none'
+  ideasSection.style.display = 'none'
+}
+
+function showStatistics() {
+  weatherSection.style.display = 'none'
+  homeSection.style.display = 'none'
+
+  logSection.style.display = 'none'
+  historySection.style.display = 'none'
+
+  statsSection.style.display = 'block'
+  ideasSection.style.display = 'block'
+}
+homeLink.addEventListener('click', (e) => {
+  e.preventDefault()
+  showHome()
+})
+
+walkLink.addEventListener('click', (e) => {
+  e.preventDefault()
+  showWalkLog()
+})
+
+statsLink.addEventListener('click', (e) => {
+  e.preventDefault()
+  showStatistics()
+})
+
+showHome()
 
 let walks =
   JSON.parse(localStorage.getItem('walks')) || []
@@ -190,13 +270,22 @@ renderWalks()
 async function loadWeather() {
   try {
     const response = await fetch(
-      'https://api.open-meteo.com/v1/forecast?latitude=35.65&longitude=-97.48&current=temperature_2m'
+       'https://api.open-meteo.com/v1/forecast?latitude=35.65&longitude=-97.48&current=temperature_2m,weather_code'
     )
 
     const data = await response.json()
 
     document.querySelector('#weather').textContent =
       `Current temperature: ${data.current.temperature_2m}°C`
+      const weatherIcon = document.querySelector('#weatherIcon')
+
+      if (data.current.temperature_2m > 25) {
+        weatherIcon.textContent = '☀️'
+      } else if (data.current.temperature_2m > 15) {
+        weatherIcon.textContent = '⛅'
+      } else {
+        weatherIcon.textContent = '☁️'
+      }
   } catch (error) {
     document.querySelector('#weather').textContent =
       'Weather unavailable'
