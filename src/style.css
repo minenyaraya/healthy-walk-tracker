@@ -3,6 +3,7 @@ body {
   font-family: Arial, sans-serif;
   background-color: rgb(231, 232, 206);
   font-size: 20px;
+  color: #2b514f;
 }
 
 header {
@@ -32,7 +33,7 @@ section {
 }
 
 #ai-coach {
-  border-left: 6px solid #2196F3;
+  border-left: 6px solid #2b514f;
 }
 
 h2 {
@@ -54,7 +55,8 @@ input {
 }
 
 button {
-  background-color: #4CAF50;
+  color: #397f7b;
+  background-color: #2b514f;
   color: white;
   border: none;
   border-radius: 5px;
@@ -62,7 +64,7 @@ button {
 }
 
 button:hover {
-  background-color: #45a049;
+  background-color: #4a807c;
 }
 
 ul {
@@ -83,13 +85,13 @@ li {
 }
 
 .delete-btn {
-  background-color: #d9534f;
+  background-color: #998484;
   font-size: 14px;
   padding: 6px 12px;
 }
 
 .delete-btn:hover {
-  background-color: #c9302c;
+  background-color: #5f5252
 }
 html {
   scroll-behavior: smooth;
@@ -113,5 +115,92 @@ html {
 }
 
 .nav-menu a:hover {
-  background-color: #4CAF50;
+  background-color: #091515;
+}
+@keyframes glowCoach {
+  from {
+    box-shadow: 0 0 5px #083b39;
+  }
+
+  to {
+    box-shadow: 0 0 20px #083b39;
+  }
+}
+
+#ai-coach {
+  animation: glowCoach 2s infinite alternate;
+}
+@keyframes weatherFloat {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+#weatherIcon {
+  animation: weatherFloat 2s ease-in-out infinite;
+}
+@keyframes trophyGrow {
+  0% {
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+#trophy {
+  animation: trophyGrow 2s ease-in-out infinite;
+}
+h1,
+h2,
+h3,
+p,
+li,
+span,
+label {
+  color: #2b514f;
+}
+header h1 {
+  color: white;
+}
+#weather-section {
+  position: relative;
+}
+
+#weatherTips {
+  position: absolute;
+  top: 60px;
+  left: 350px;
+  width: 450px;
+}
+#historyContainer {
+  display: flex;
+  gap: 20px;
+}
+
+#history-section,
+#monthly-history-section {
+  width: 50%;
+}
+#log-section h3 {
+  margin-top: 90px;
+}
+#log-section {
+  padding-top: 50px;
+}
+#goalDisplay {
+  margin-top: 60px;
 }
