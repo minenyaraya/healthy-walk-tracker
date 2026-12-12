@@ -58,7 +58,7 @@ npm run dev
 - Walk Log View
 - Statistics View
   
-## Future Improvement
+## Future Improvements
 
 - Weather forecasts based on a user-selected city
 - Balanced nutrition tips
