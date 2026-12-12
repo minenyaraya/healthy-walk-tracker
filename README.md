@@ -66,7 +66,7 @@ npm run dev
 - User accounts
 - Cloud data storage
 - Achievement badges
-- Advanced analytics
+- Personalized health recommendations
 
 ## Author
 
