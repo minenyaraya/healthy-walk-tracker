@@ -1,8 +1,8 @@
-**Overview**
+## Overview
 
 Healthy Walk Tracker is a web application that helps users track their daily walks, monitor progress, and stay motivated to maintain healthy walking habits.
 
-**Features**
+## Features
 
 - Record daily walks
 - View walk history
@@ -13,7 +13,7 @@ Healthy Walk Tracker is a web application that helps users track their daily wal
 - AI Smart Walk Coach recommendations
 - Responsive design for desktop and mobile devices
 - 
-**Technologies Used**
+## Technologies Used
 
 - HTML5
 - CSS3
@@ -23,44 +23,52 @@ Healthy Walk Tracker is a web application that helps users track their daily wal
 - GitHub Pages
 - Local Storage
   
-**Live Demo**
+## Live Demo
 
 View the live project here:
 
 https://minenyaraya.github.io/healthy-walk-tracker/
 
-**Screenshots**
+## Screenshots
 
-**Home View**
+ ## Home View
 
 ![Home View](Screenshot%20home%20vew.png)
 
-**Walk Log View**
+ ## Walk Log View
 
 ![Walk Log](./Screenshots%20walk%20logo.png)
 
-**Statistics View**
+## Statistics View
 
 ![Statistics](./Screenshot%20statistics.png)
 
+## Instalation
 
 1. Clone the repository.
 2. Open the project in VS Code.
 3. Run:
 npm install
-
-1. Start the development server:
+4. Start the development server:  
 npm run dev
-Project Structure
+
+## Project Structure
 
 - Home View
 - Walk Log View
 - Statistics View
-Future Improvements
+- 
+## Future Improvement
 
+- Balanced nutrition tips
+- Healthy recipes page
 - User accounts
 - Cloud data storage
 - Achievement badges
 - Advanced analytics
-Author
-Created as the final project for WDD 330.
+
+## Author
+
+Mineny Araya
+
+Final Project for WDD 330 - BYUI
