@@ -29,6 +29,20 @@ View the live project here:
 
 https://minenyaraya.github.io/healthy-walk-tracker/
 
+**Screenshots**
+
+**Home View**
+
+![Home View](Screenshot home.png)
+
+**Walk Log View**
+
+![Walk Log](Screenshots walk logo.png)
+
+**Statistics View**
+
+![Statistics](Screenshot statistics.png)
+
 
 
 1. Clone the repository.
