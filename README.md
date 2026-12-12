@@ -12,7 +12,7 @@ Healthy Walk Tracker is a web application that helps users track their daily wal
 - Provide weather-based walking tips
 - AI Smart Walk Coach recommendations
 - Responsive design for desktop and mobile devices
-- 
+  
 ## Technologies Used
 
 - HTML5
