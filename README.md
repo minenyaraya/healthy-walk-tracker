@@ -33,16 +33,15 @@ https://minenyaraya.github.io/healthy-walk-tracker/
 
 **Home View**
 
-![Home View](Screenshot home.png)
+![Home View](./Screenshot%20home.png)
 
 **Walk Log View**
 
-![Walk Log](Screenshots walk logo.png)
+![Walk Log](./Screenshots%20walk%20logo.png)
 
 **Statistics View**
 
-![Statistics](Screenshot statistics.png)
-
+![Statistics](./Screenshot%20statistics.png)
 
 
 1. Clone the repository.
