@@ -2,8 +2,9 @@
 
 Healthy Walk Tracker is a web application that helps users track their daily walks, monitor progress, and stay motivated to maintain healthy walking habits.
 
-## Features
+## Features Improvements
 
+- Weather forecasts based on a user-selected city
 - Record daily walks
 - View walk history
 - Track distance and activity statistics
