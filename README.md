@@ -33,7 +33,7 @@ https://minenyaraya.github.io/healthy-walk-tracker/
 
 **Home View**
 
-![Home View](./Screenshot%20home.png)
+![Home View](Screenshot%20home%20vew.png)
 
 **Walk Log View**
 
