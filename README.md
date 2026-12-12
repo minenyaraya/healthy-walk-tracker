@@ -57,7 +57,7 @@ npm run dev
 - Home View
 - Walk Log View
 - Statistics View
-- 
+  
 ## Future Improvement
 
 - Balanced nutrition tips
